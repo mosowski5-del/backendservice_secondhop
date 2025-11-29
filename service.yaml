@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-service-secondhop-external
+  namespace: lasercannon
+spec:
+  selector:
+    app: node-service-secondhop
+  ports:
+    - protocol: TCP
+      port: 8081 # The Service port (what you'll access on localhost)
+      targetPort: 3002 # The container port (where your Node.js app runs)
+  type: LoadBalancer # The type Docker Desktop handles for you
